@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Web Security Scanner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>🔒 Mini Web Security Scanner</h1>
+    <p>Analyze a website for common security issues</p>
+  </header>
+
+  <main>
+    <!-- URL Input Form -->
+    <section class="scan-form">
+      <form id="scanForm" novalidate>
+        <div class="input-group">
+          <input
+            type="text"
+            id="urlInput"
+            placeholder="https://example.com"
+            autocomplete="off"
+            aria-label="Target URL"
+            aria-describedby="urlError"
+          />
+          <button type="submit" id="scanBtn">Scan</button>
+        </div>
+        <p class="error-msg" id="urlError" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Loading indicator -->
+    <div id="loader" class="loader hidden" aria-live="polite" aria-label="Scanning…">
+      <div class="spinner"></div>
+      <span>Scanning…</span>
+    </div>
+
+    <!-- Error banner -->
+    <div id="errorBanner" class="error-banner hidden" role="alert" aria-live="assertive">
+      <span id="errorBannerMsg"></span>
+      <button id="errorRetry">Try again</button>
+    </div>
+
+    <!-- Security Report -->
+    <section id="report" class="report hidden" aria-label="Security Report">
+
+      <!-- Score -->
+      <div class="score-card">
+        <div class="score-number" id="scoreDisplay">— / 100</div>
+        <div class="risk-badge" id="riskBadge"></div>
+      </div>
+
+      <!-- Website Info -->
+      <div class="card" id="infoCard">
+        <h2>🌐 Website Information</h2>
+        <table id="infoTable">
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <!-- HTTPS -->
+      <div class="card" id="httpsCard">
+        <h2>🔐 HTTPS Check</h2>
+        <p id="httpsResult"></p>
+      </div>
+
+      <!-- Security Headers -->
+      <div class="card" id="headersCard">
+        <h2>🛡️ Security Headers</h2>
+        <ul id="headersList"></ul>
+      </div>
+
+      <!-- SSL Certificate -->
+      <div class="card" id="sslCard">
+        <h2>📜 SSL Certificate</h2>
+        <div id="sslContent"></div>
+      </div>
+
+      <!-- Issues & Recommendations -->
+      <div class="card" id="issuesCard">
+        <h2>⚠️ Issues &amp; Recommendations</h2>
+        <ul id="issuesList"></ul>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
